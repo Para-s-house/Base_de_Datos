@@ -1,0 +1,1571 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>🌈 EduPlay - Clase Virtual con Juegos</title>
+    <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@400;700;800&display=swap" rel="stylesheet" />
+    <style>
+        /* ============================================================ 
+               ESTILOS BASE Y FONDO ANIMADO
+            ============================================================ */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Baloo 2', cursive;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            background: linear-gradient(-45deg, #ff9a9e, #fad0c4, #fbc2eb, #a18cd1, #fbc2eb);
+            background-size: 400% 400%;
+            animation: fondoMagico 12s ease infinite;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        @keyframes fondoMagico {
+            0% {
+                background-position: 0% 50%;
+            }
+
+            50% {
+                background-position: 100% 50%;
+            }
+
+            100% {
+                background-position: 0% 50%;
+            }
+        }
+
+        /* ===== EMOTICONES FLOTANTES (FONDO) ===== */
+        .floating-emoji {
+            position: fixed;
+            font-size: 4.5rem;
+            opacity: 0.4;
+            animation: flotar 8s ease-in-out infinite;
+            pointer-events: none;
+            z-index: 0;
+            filter: drop-shadow(0 10px 15px rgba(0, 0, 0, 0.1));
+            user-select: none;
+        }
+
+        .floating-emoji:nth-child(1) {
+            top: 5%;
+            left: 3%;
+            animation-delay: 0s;
+            font-size: 5rem;
+        }
+
+        .floating-emoji:nth-child(2) {
+            top: 15%;
+            right: 5%;
+            animation-delay: 2s;
+            font-size: 4rem;
+        }
+
+        .floating-emoji:nth-child(3) {
+            bottom: 20%;
+            left: 2%;
+            animation-delay: 4s;
+            font-size: 6rem;
+        }
+
+        .floating-emoji:nth-child(4) {
+            bottom: 10%;
+            right: 3%;
+            animation-delay: 1s;
+            font-size: 4.5rem;
+        }
+
+        .floating-emoji:nth-child(5) {
+            top: 45%;
+            left: 8%;
+            animation-delay: 3s;
+            font-size: 3.5rem;
+        }
+
+        .floating-emoji:nth-child(6) {
+            top: 40%;
+            right: 8%;
+            animation-delay: 5s;
+            font-size: 5rem;
+        }
+
+        .floating-emoji:nth-child(7) {
+            top: 70%;
+            left: 50%;
+            animation-delay: 2.5s;
+            font-size: 4rem;
+        }
+
+        @keyframes flotar {
+
+            0%,
+            100% {
+                transform: translateY(0px) rotate(0deg) scale(1);
+            }
+
+            50% {
+                transform: translateY(-40px) rotate(8deg) scale(1.1);
+            }
+        }
+
+        /* ===== NUBES ===== */
+        .cloud {
+            position: fixed;
+            background: rgba(255, 255, 255, 0.3);
+            border-radius: 1000px;
+            filter: blur(2px);
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .cloud1 {
+            width: 250px;
+            height: 80px;
+            top: 8%;
+            left: -2%;
+            animation: moverNube 20s linear infinite;
+        }
+
+        .cloud2 {
+            width: 350px;
+            height: 100px;
+            bottom: 5%;
+            right: -5%;
+            animation: moverNube 25s linear infinite reverse;
+        }
+
+        @keyframes moverNube {
+            0% {
+                transform: translateX(0);
+            }
+
+            100% {
+                transform: translateX(120vw);
+            }
+        }
+
+        /* ============================================================
+               CONTENEDOR PRINCIPAL
+            ============================================================ */
+        .container {
+            max-width: 1200px;
+            width: 100%;
+            background: rgba(255, 255, 255, 0.88);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border-radius: 50px 50px 30px 30px;
+            box-shadow: 0 30px 60px rgba(0, 0, 0, 0.25), 0 0 0 4px rgba(255, 255, 255, 0.5) inset;
+            padding: 30px;
+            position: relative;
+            z-index: 10;
+            border: 3px solid rgba(255, 255, 255, 0.6);
+        }
+
+        h1,
+        h2,
+        h3 {
+            color: #2d3748;
+            text-shadow: 2px 2px 0 rgba(255, 215, 0, 0.3);
+        }
+
+        /* ============================================================
+               BOTONES
+            ============================================================ */
+        button {
+            cursor: pointer;
+            border: none;
+            border-radius: 60px;
+            padding: 12px 28px;
+            font-family: 'Baloo 2', cursive;
+            font-weight: 700;
+            font-size: 1rem;
+            transition: 0.2s;
+            box-shadow: 0 6px 0 rgba(0, 0, 0, 0.15);
+            transform: translateY(0);
+        }
+
+        button:hover {
+            transform: translateY(-3px) scale(1.03);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+        }
+
+        button:active {
+            transform: translateY(4px);
+            box-shadow: 0 2px 0 rgba(0, 0, 0, 0.15);
+        }
+
+        button:disabled {
+            opacity: 0.6;
+            transform: translateY(3px);
+            box-shadow: 0 3px 0 rgba(0, 0, 0, 0.1);
+            cursor: not-allowed;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #f093fb, #f5576c);
+            color: white;
+        }
+
+        .btn-success {
+            background: linear-gradient(135deg, #4facfe, #00f2fe);
+            color: white;
+        }
+
+        .btn-danger {
+            background: linear-gradient(135deg, #fa709a, #fee140);
+            color: #333;
+        }
+
+        .btn-warning {
+            background: linear-gradient(135deg, #f6d365, #fda085);
+            color: #333;
+        }
+
+        /* ============================================================
+               PANTALLA DE LOGIN CON CARRUSEL
+            ============================================================ */
+        #loginScreen {
+            text-align: center;
+            padding: 30px 20px 20px 20px;
+        }
+
+        #loginScreen h1 {
+            font-size: 4rem;
+            background: linear-gradient(135deg, #f093fb, #f5576c, #4facfe);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 5px;
+            text-shadow: none;
+        }
+
+        #loginScreen p {
+            font-size: 1.4rem;
+            color: #4a5568;
+            margin-bottom: 25px;
+            background: rgba(255, 255, 255, 0.5);
+            display: inline-block;
+            padding: 0 30px;
+            border-radius: 60px;
+        }
+
+        /* ===== CARRUSEL ===== */
+        .carousel-wrapper {
+            max-width: 600px;
+            margin: 0 auto 30px auto;
+            position: relative;
+            overflow: hidden;
+            border-radius: 40px;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.15);
+            border: 4px solid white;
+        }
+
+        .carousel-track {
+            display: flex;
+            transition: transform 0.6s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+            will-change: transform;
+        }
+
+        .carousel-slide {
+            min-width: 100%;
+            padding: 40px 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 5px;
+            background: #f8f9fa;
+            min-height: 200px;
+        }
+
+        /* Colores de fondo para cada slide */
+        .carousel-slide:nth-child(1) {
+            background: linear-gradient(135deg, #ffeaa7, #fdcb6e);
+        }
+
+        .carousel-slide:nth-child(2) {
+            background: linear-gradient(135deg, #81ecec, #74b9ff);
+        }
+
+        .carousel-slide:nth-child(3) {
+            background: linear-gradient(135deg, #fd79a8, #e17055);
+        }
+
+        .carousel-slide:nth-child(4) {
+            background: linear-gradient(135deg, #55efc4, #00b894);
+        }
+
+        .carousel-slide .slide-emoji {
+            font-size: 4.5rem;
+            line-height: 1.2;
+            filter: drop-shadow(2px 4px 6px rgba(0, 0, 0, 0.1));
+        }
+
+        .carousel-slide .slide-text {
+            font-size: 1.8rem;
+            font-weight: 800;
+            color: #2d3436;
+            background: rgba(255, 255, 255, 0.4);
+            padding: 5px 25px;
+            border-radius: 60px;
+            backdrop-filter: blur(4px);
+            text-shadow: 1px 1px 0 rgba(255, 255, 255, 0.5);
+        }
+
+        .carousel-slide .slide-sub {
+            font-size: 1.1rem;
+            color: #2d3436;
+            opacity: 0.8;
+            font-weight: 700;
+        }
+
+        /* Dots (puntos) del carrusel */
+        .carousel-dots {
+            display: flex;
+            justify-content: center;
+            gap: 12px;
+            margin-top: 15px;
+            padding-bottom: 5px;
+        }
+
+        .carousel-dots span {
+            width: 14px;
+            height: 14px;
+            border-radius: 50%;
+            background: #dfe6e9;
+            display: inline-block;
+            cursor: pointer;
+            transition: 0.3s;
+            border: 2px solid white;
+            box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
+        }
+
+        .carousel-dots span.active {
+            background: #6c5ce7;
+            transform: scale(1.25);
+            border-color: #6c5ce7;
+        }
+
+        /* ===== BOTONES DE ROL ===== */
+        .role-buttons {
+            display: flex;
+            justify-content: center;
+            gap: 40px;
+            flex-wrap: wrap;
+            margin-top: 10px;
+        }
+
+        .role-buttons button {
+            padding: 25px 60px;
+            font-size: 2rem;
+            border-radius: 80px;
+            min-width: 220px;
+            box-shadow: 0 12px 0 rgba(0, 0, 0, 0.15);
+        }
+
+        .role-buttons .teacher {
+            background: linear-gradient(135deg, #a18cd1, #fbc2eb);
+            color: #2d3748;
+        }
+
+        .role-buttons .student {
+            background: linear-gradient(135deg, #fddb92, #d1fdff);
+            color: #2d3748;
+        }
+
+        /* ============================================================
+               RESTO DE ESTILOS (TAREAS, TABLAS, ETC.)
+            ============================================================ */
+        .topbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 25px;
+            flex-wrap: wrap;
+            gap: 15px;
+            background: rgba(255, 255, 255, 0.4);
+            padding: 10px 20px;
+            border-radius: 80px;
+            backdrop-filter: blur(4px);
+        }
+
+        .topbar h2 {
+            font-size: 2rem;
+            background: linear-gradient(135deg, #f5576c, #f093fb);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .topbar .user-badge {
+            background: white;
+            padding: 8px 25px;
+            border-radius: 60px;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+            flex-wrap: wrap;
+        }
+
+        .topbar .user-badge .rol {
+            background: #6c5ce7;
+            color: white;
+            padding: 2px 20px;
+            border-radius: 60px;
+            font-size: 0.8rem;
+        }
+
+        .card {
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(4px);
+            border-radius: 30px;
+            padding: 25px;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.06);
+            border: 2px solid rgba(255, 255, 255, 0.8);
+            transition: 0.3s;
+            margin-bottom: 25px;
+        }
+
+        .card:hover {
+            box-shadow: 0 12px 35px rgba(0, 0, 0, 0.1);
+        }
+
+        .form-tarea {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin: 15px 0;
+            align-items: center;
+        }
+
+        .form-tarea input,
+        .form-tarea select {
+            padding: 14px 20px;
+            border-radius: 60px;
+            border: 3px solid #dfe6e9;
+            font-family: 'Baloo 2', cursive;
+            font-size: 1rem;
+            flex: 1;
+            min-width: 150px;
+            background: white;
+            transition: 0.2s;
+        }
+
+        .form-tarea input:focus,
+        .form-tarea select:focus {
+            outline: none;
+            border-color: #f5576c;
+            box-shadow: 0 0 0 4px rgba(245, 87, 108, 0.2);
+        }
+
+        .entregas-table {
+            width: 100%;
+            border-collapse: separate;
+            border-spacing: 0 8px;
+            margin-top: 10px;
+        }
+
+        .entregas-table th {
+            text-align: left;
+            font-size: 1.1rem;
+            color: #2d3748;
+            padding-bottom: 8px;
+            border-bottom: 3px dashed #e2e8f0;
+        }
+
+        .entregas-table td {
+            background: white;
+            padding: 12px 16px;
+            border-radius: 16px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.03);
+            vertical-align: middle;
+        }
+
+        .entregas-table .badge-estado {
+            padding: 4px 16px;
+            border-radius: 60px;
+            font-weight: 700;
+            font-size: 0.85rem;
+            display: inline-block;
+        }
+
+        .badge-entregado {
+            background: #55efc4;
+            color: #006644;
+        }
+
+        .badge-pendiente {
+            background: #ffeaa7;
+            color: #6c5200;
+        }
+
+        .entregas-table input[type="number"] {
+            width: 70px;
+            padding: 8px 12px;
+            border-radius: 40px;
+            border: 2px solid #dfe6e9;
+            font-family: 'Baloo 2', cursive;
+            font-size: 1rem;
+            text-align: center;
+            background: white;
+        }
+
+        .entregas-table input[type="number"]:focus {
+            border-color: #6c5ce7;
+            outline: none;
+        }
+
+        .task-summary {
+            font-size: 1.2rem;
+            color: #2d3748;
+            background: rgba(108, 92, 231, 0.1);
+            padding: 8px 20px;
+            border-radius: 60px;
+            display: inline-block;
+            margin-bottom: 10px;
+        }
+
+        .task-item {
+            background: white;
+            border-radius: 20px;
+            padding: 16px 20px;
+            margin-bottom: 12px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 10px;
+            border-left: 10px solid #6c5ce7;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.04);
+            transition: 0.2s;
+        }
+
+        .task-item:hover {
+            transform: scale(1.01);
+        }
+
+        .task-item .materia {
+            font-weight: 800;
+            padding: 2px 16px;
+            border-radius: 40px;
+            font-size: 0.9rem;
+            display: inline-block;
+            margin-right: 8px;
+        }
+
+        .materia-mate {
+            background: #74b9ff;
+            color: #053b6e;
+        }
+
+        .materia-leng {
+            background: #fd79a8;
+            color: #6b0535;
+        }
+
+        .task-item .estado {
+            font-size: 0.8rem;
+            background: #dfe6e9;
+            padding: 4px 18px;
+            border-radius: 60px;
+            font-weight: 700;
+        }
+
+        .task-item .estado.completada {
+            background: #55efc4;
+            color: #006644;
+        }
+
+        .task-item .nota-badge {
+            background: #fdcb6e;
+            padding: 4px 16px;
+            border-radius: 60px;
+            font-weight: 800;
+            font-size: 1.2rem;
+            color: #2d3436;
+        }
+
+        .selector-estudiante {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            flex-wrap: wrap;
+            background: white;
+            padding: 8px 20px 8px 25px;
+            border-radius: 60px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.04);
+        }
+
+        .selector-estudiante select {
+            padding: 10px 20px;
+            border-radius: 40px;
+            border: 3px solid #dfe6e9;
+            font-family: 'Baloo 2', cursive;
+            font-size: 1.1rem;
+            background: white;
+            cursor: pointer;
+        }
+
+        .game-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 25px;
+        }
+
+        .game-card {
+            background: white;
+            border-radius: 30px;
+            padding: 25px 15px;
+            text-align: center;
+            box-shadow: 0 8px 0 rgba(0, 0, 0, 0.08);
+            border: 3px solid #f1f2f6;
+            transition: 0.2s;
+        }
+
+        .game-card:hover {
+            border-color: #f093fb;
+            transform: translateY(-5px);
+            box-shadow: 0 12px 0 rgba(0, 0, 0, 0.08);
+        }
+
+        .game-card .emoji {
+            font-size: 4.5rem;
+            display: block;
+            margin-bottom: 5px;
+        }
+
+        .game-card h4 {
+            font-size: 1.5rem;
+            margin: 5px 0;
+            color: #2d3436;
+        }
+
+        .puntajes-table td,
+        .puntajes-table th {
+            padding: 10px 15px;
+            background: white;
+            border-radius: 16px;
+        }
+
+        .puntajes-table th {
+            background: transparent;
+            border-bottom: 3px dashed #e2e8f0;
+        }
+
+        .puntaje-num {
+            font-weight: 800;
+            font-size: 1.2rem;
+            color: #6c5ce7;
+        }
+
+        /* ===== MODAL JUEGO ===== */
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.4);
+            backdrop-filter: blur(8px);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 999;
+        }
+
+        .modal-content {
+            background: linear-gradient(135deg, #ffecd2, #fcb69f);
+            border-radius: 60px;
+            padding: 35px;
+            max-width: 520px;
+            width: 90%;
+            max-height: 90vh;
+            overflow-y: auto;
+            text-align: center;
+            position: relative;
+            border: 6px solid white;
+            box-shadow: 0 30px 60px rgba(0, 0, 0, 0.3);
+        }
+
+        .modal-content .close-modal {
+            position: absolute;
+            top: 10px;
+            right: 20px;
+            font-size: 2.5rem;
+            background: none;
+            color: #636e72;
+            padding: 0 10px;
+            box-shadow: none;
+            transform: none;
+        }
+
+        .modal-content .close-modal:hover {
+            color: #d63031;
+            transform: rotate(90deg);
+        }
+
+        .pregunta {
+            font-size: 2.5rem;
+            font-weight: 800;
+            margin: 25px 0;
+            background: white;
+            padding: 20px;
+            border-radius: 50px;
+            display: inline-block;
+            width: 100%;
+            box-shadow: inset 0 -4px 0 #b2bec3;
+        }
+
+        .opciones {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+        }
+
+        .opciones button {
+            padding: 18px;
+            font-size: 1.3rem;
+            background: white;
+            border-radius: 40px;
+            border: 3px solid #dfe6e9;
+            box-shadow: 0 6px 0 #b2bec3;
+            transform: translateY(0);
+        }
+
+        .opciones button:hover {
+            background: #fd79a8;
+            color: white;
+            border-color: #fd79a8;
+            box-shadow: 0 6px 0 #6c5ce7;
+        }
+
+        .opciones button:disabled {
+            opacity: 0.5;
+            transform: translateY(4px);
+            box-shadow: 0 2px 0 #b2bec3;
+        }
+
+        .feedback {
+            font-size: 1.8rem;
+            font-weight: 800;
+            margin: 20px 0;
+            padding: 10px;
+            border-radius: 40px;
+        }
+
+        .feedback.correcto {
+            color: #00b894;
+            background: #d4f1e7;
+        }
+
+        .feedback.incorrecto {
+            color: #d63031;
+            background: #ffe0e0;
+        }
+
+        .puntaje {
+            font-size: 1.3rem;
+            background: #2d3436;
+            color: white;
+            padding: 8px 25px;
+            border-radius: 60px;
+            display: inline-block;
+        }
+
+        .hidden {
+            display: none !important;
+        }
+
+        /* ============================================================
+               RESPONSIVE
+            ============================================================ */
+        @media (max-width: 700px) {
+            .container {
+                padding: 16px;
+                border-radius: 30px;
+            }
+
+            .role-buttons button {
+                padding: 18px 30px;
+                font-size: 1.5rem;
+                min-width: 150px;
+            }
+
+            .floating-emoji {
+                display: none;
+            }
+
+            .topbar {
+                flex-direction: column;
+                align-items: stretch;
+                border-radius: 30px;
+            }
+
+            .opciones {
+                grid-template-columns: 1fr;
+            }
+
+            #loginScreen h1 {
+                font-size: 3rem;
+            }
+
+            .carousel-slide {
+                min-height: 150px;
+                padding: 25px 15px;
+            }
+
+            .carousel-slide .slide-emoji {
+                font-size: 3rem;
+            }
+
+            .carousel-slide .slide-text {
+                font-size: 1.3rem;
+            }
+
+            .entregas-table td,
+            .entregas-table th {
+                display: block;
+                width: 100%;
+                padding: 8px 0;
+                border: none;
+                background: transparent;
+            }
+
+            .entregas-table tr {
+                display: block;
+                background: white;
+                padding: 12px;
+                border-radius: 16px;
+                margin-bottom: 10px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- ===== EMOTICONES FLOTANTES ===== -->
+    <div class="floating-emoji">👧</div>
+    <div class="floating-emoji">🧒</div>
+    <div class="floating-emoji">👦</div>
+    <div class="floating-emoji">📚</div>
+    <div class="floating-emoji">✏️</div>
+    <div class="floating-emoji">🎒</div>
+    <div class="floating-emoji">🌈</div>
+    <div class="cloud cloud1"></div>
+    <div class="cloud cloud2"></div>
+
+    <div class="container" id="app">
+
+        <!-- ==================== PANTALLA DE LOGIN CON CARRUSEL ==================== -->
+        <div id="loginScreen">
+            <h1>📖 EduPlay</h1>
+            <p>🌟 ¡Aprender es una aventura! 🌟</p>
+
+            <!-- CARRUSEL DE IMÁGENES (con emojis) -->
+            <div class="carousel-wrapper">
+                <div class="carousel-track" id="carouselTrack">
+                    <!-- Slide 1 -->
+                    <div class="carousel-slide">
+                        <span class="slide-emoji">👦📚🧮</span>
+                        <span class="slide-text">¡Estudiando Matemáticas!</span>
+                        <span class="slide-sub">Sumas, restas y más</span>
+                    </div>
+                    <!-- Slide 2 -->
+                    <div class="carousel-slide">
+                        <span class="slide-emoji">👧📖✨</span>
+                        <span class="slide-text">Lectura de cuentos</span>
+                        <span class="slide-sub">Aventuras y vocabulario</span>
+                    </div>
+                    <!-- Slide 3 -->
+                    <div class="carousel-slide">
+                        <span class="slide-emoji">🤸‍♂️⚽🎨</span>
+                        <span class="slide-text">Jugando y creando</span>
+                        <span class="slide-sub">Recreo y arte</span>
+                    </div>
+                    <!-- Slide 4 -->
+                    <div class="carousel-slide">
+                        <span class="slide-emoji">👩‍🏫💻🌟</span>
+                        <span class="slide-text">Clases interactivas</span>
+                        <span class="slide-sub">Aprendizaje divertido</span>
+                    </div>
+                </div>
+            </div>
+            <!-- Puntos de navegación -->
+            <div class="carousel-dots" id="carouselDots">
+                <span class="active" data-index="0"></span>
+                <span data-index="1"></span>
+                <span data-index="2"></span>
+                <span data-index="3"></span>
+            </div>
+
+            <div class="role-buttons">
+                <button class="teacher" onclick="login('profesor')">👨‍🏫 Profesor</button>
+                <button class="student" onclick="login('estudiante')">👩‍🎓 Estudiante</button>
+            </div>
+        </div>
+
+        <!-- ==================== PANEL PRINCIPAL ==================== -->
+        <div id="mainPanel" class="hidden">
+
+            <div class="topbar">
+                <h2>🏫 EduPlay</h2>
+                <div class="user-badge">
+                    <span id="userName">Usuario</span>
+                    <span class="rol" id="userRol">Profesor</span>
+                    <button class="btn-danger" style="padding:4px 20px;font-size:0.9rem;" onclick="logout()">🚪
+                        Salir</button>
+                </div>
+            </div>
+
+            <!-- ========== VISTA PROFESOR ========== -->
+            <div id="profesorView">
+                <div class="card">
+                    <h3>📝 Crear nueva tarea</h3>
+                    <div class="form-tarea">
+                        <input type="text" id="tareaDesc" placeholder="Ej: Leer el capítulo 3" />
+                        <select id="tareaMateria">
+                            <option value="Matemáticas">🧮 Matemáticas</option>
+                            <option value="Lenguaje">📖 Lenguaje</option>
+                        </select>
+                        <button class="btn-primary" onclick="crearTarea()">➕ Asignar a toda la clase</button>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <h3>📋 Control de entregas y calificaciones</h3>
+                    <div id="listaTareasProfesor" class="task-list"></div>
+                </div>
+
+                <div class="card">
+                    <h3>🎮 Puntajes obtenidos en juegos</h3>
+                    <p style="color:#4a5568; margin-bottom:10px;">Mejor puntuación de cada estudiante en cada juego
+                        (sobre 5 aciertos).</p>
+                    <div id="tablaPuntajesJuegos"></div>
+                </div>
+            </div>
+
+            <!-- ========== VISTA ESTUDIANTE ========== -->
+            <div id="estudianteView" class="hidden">
+                <div class="card">
+                    <div class="selector-estudiante">
+                        <span style="font-weight:700;">👤 Soy:</span>
+                        <select id="selectorEstudiante" onchange="cambiarEstudiante(this.value)">
+                            <option value="">-- Elige tu nombre --</option>
+                        </select>
+                        <span id="estudianteActualDisplay" style="color:#6c5ce7;font-weight:800;"></span>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <h3>📋 Mis tareas</h3>
+                    <div id="listaTareasEstudiante" class="task-list"></div>
+                </div>
+
+                <div class="card">
+                    <h3>🏆 Mis mejores puntajes en juegos</h3>
+                    <div id="misPuntajesJuegos" style="font-size:1.2rem; padding:10px 0;"></div>
+                </div>
+
+                <div class="card">
+                    <h3>🎮 Juegos educativos</h3>
+                    <p style="color:#4a5568; margin-bottom:10px;">¡Practica y diviértete!</p>
+                    <div class="game-grid">
+                        <div class="game-card">
+                            <span class="emoji">🧮</span>
+                            <h4>Suma Rápida</h4>
+                            <button class="btn-primary" onclick="abrirJuego('matematicas')">▶️ Jugar</button>
+                        </div>
+                        <div class="game-card">
+                            <span class="emoji">📖</span>
+                            <h4>Vocabulario</h4>
+                            <button class="btn-success" onclick="abrirJuego('lenguaje')">▶️ Jugar</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+        <!-- ==================== MODAL JUEGO ==================== -->
+        <div id="modalJuego" class="modal-overlay hidden">
+            <div class="modal-content">
+                <button class="close-modal" onclick="cerrarJuego()">✕</button>
+                <h3 id="juegoTitulo" style="font-size:2rem;color:#2d3436;">🎮 Juego</h3>
+                <div id="juegoContenido"></div>
+            </div>
+        </div>
+
+    </div>
+
+    <script>
+        // ================================================================
+        //  CARRUSEL
+        // ================================================================
+        let currentSlide = 0;
+        const totalSlides = 4;
+        let carruselInterval = null;
+
+        function initCarousel() {
+            const dots = document.querySelectorAll('.carousel-dots span');
+            dots.forEach(dot => {
+                dot.addEventListener('click', function () {
+                    const index = parseInt(this.dataset.index);
+                    goToSlide(index);
+                    resetAutoPlay();
+                });
+            });
+            // Iniciar autoplay
+            startAutoPlay();
+        }
+
+        function goToSlide(index) {
+            if (index < 0) index = 0;
+            if (index >= totalSlides) index = totalSlides - 1;
+            currentSlide = index;
+            const track = document.getElementById('carouselTrack');
+            track.style.transform = `translateX(-${index * 100}%)`;
+
+            // Actualizar dots
+            const dots = document.querySelectorAll('.carousel-dots span');
+            dots.forEach((dot, i) => {
+                dot.classList.toggle('active', i === index);
+            });
+        }
+
+        function nextSlide() {
+            let next = currentSlide + 1;
+            if (next >= totalSlides) next = 0;
+            goToSlide(next);
+        }
+
+        function startAutoPlay() {
+            if (carruselInterval) clearInterval(carruselInterval);
+            carruselInterval = setInterval(nextSlide, 3500);
+        }
+
+        function resetAutoPlay() {
+            if (carruselInterval) {
+                clearInterval(carruselInterval);
+                startAutoPlay();
+            }
+        }
+
+        // Iniciar carrusel cuando carga la página
+        window.addEventListener('load', initCarousel);
+
+        // ================================================================
+        //  DATOS DE LA APLICACIÓN
+        // ================================================================
+        const LISTA_ESTUDIANTES = ['Martina', 'Mateo', 'Lucía', 'Santiago', 'Valentina', 'Tomás'];
+        let rolActual = null;
+        let estudianteActual = '';
+        let tareas = [];
+        let contadorTareas = 0;
+
+        let puntajesJuegos = {};
+        LISTA_ESTUDIANTES.forEach(n => {
+            puntajesJuegos[n] = { matematicas: 0, lenguaje: 0 };
+        });
+
+        let juegoMat = { preguntas: [], indice: 0, aciertos: 0, total: 0, terminado: false };
+        let juegoLen = { preguntas: [], indice: 0, aciertos: 0, total: 0, terminado: false };
+
+        // ================================================================
+        //  LOGIN / LOGOUT
+        // ================================================================
+        function login(rol) {
+            // Detener el carrusel al hacer login
+            if (carruselInterval) {
+                clearInterval(carruselInterval);
+                carruselInterval = null;
+            }
+
+            rolActual = rol;
+            document.getElementById('loginScreen').classList.add('hidden');
+            document.getElementById('mainPanel').classList.remove('hidden');
+
+            const nombre = rol === 'profesor' ? 'Profe Demo' : 'Estudiante';
+            document.getElementById('userName').textContent = nombre;
+            document.getElementById('userRol').textContent = rol === 'profesor' ? '👨‍🏫 Profesor' : '👩‍🎓 Estudiante';
+
+            document.getElementById('profesorView').classList.toggle('hidden', rol !== 'profesor');
+            document.getElementById('estudianteView').classList.toggle('hidden', rol !== 'estudiante');
+
+            if (rol === 'estudiante') {
+                const select = document.getElementById('selectorEstudiante');
+                select.innerHTML = '<option value="">-- Elige tu nombre --</option>';
+                LISTA_ESTUDIANTES.forEach(nombre => {
+                    select.innerHTML += `<option value="${nombre}">${nombre}</option>`;
+                });
+                estudianteActual = '';
+                document.getElementById('estudianteActualDisplay').textContent = '';
+            }
+
+            renderizarTodo();
+        }
+
+        function logout() {
+            rolActual = null;
+            estudianteActual = '';
+            document.getElementById('loginScreen').classList.remove('hidden');
+            document.getElementById('mainPanel').classList.add('hidden');
+            cerrarJuego();
+            // Reiniciar carrusel si está visible
+            if (document.getElementById('loginScreen') && !document.getElementById('loginScreen').classList.contains('hidden')) {
+                if (!carruselInterval) startAutoPlay();
+            }
+        }
+
+        // ================================================================
+        //  SELECCIÓN DE ESTUDIANTE
+        // ================================================================
+        function cambiarEstudiante(nombre) {
+            estudianteActual = nombre;
+            document.getElementById('estudianteActualDisplay').textContent = nombre ? `✅ ${nombre}` : '';
+            renderizarTodo();
+        }
+
+        // ================================================================
+        //  TAREAS
+        // ================================================================
+        function crearTarea() {
+            const desc = document.getElementById('tareaDesc').value.trim();
+            const materia = document.getElementById('tareaMateria').value;
+            if (!desc) { alert('✏️ Escribe una descripción para la tarea.'); return; }
+
+            contadorTareas++;
+            let entregas = {};
+            LISTA_ESTUDIANTES.forEach(nombre => {
+                entregas[nombre] = { entregado: false, nota: null };
+            });
+
+            tareas.push({
+                id: contadorTareas,
+                desc: desc,
+                materia: materia,
+                fecha: new Date().toLocaleDateString(),
+                entregas: entregas
+            });
+
+            document.getElementById('tareaDesc').value = '';
+            renderizarTodo();
+        }
+
+        function entregarTarea(id) {
+            if (!estudianteActual) {
+                alert('👤 Primero selecciona tu nombre en el panel de estudiante.');
+                return;
+            }
+            const tarea = tareas.find(t => t.id === id);
+            if (!tarea) return;
+            if (tarea.entregas[estudianteActual].entregado) {
+                alert('📌 Ya entregaste esta tarea.');
+                return;
+            }
+            tarea.entregas[estudianteActual].entregado = true;
+            renderizarTodo();
+        }
+
+        function calificarTarea(id, estudiante) {
+            const tarea = tareas.find(t => t.id === id);
+            if (!tarea) return;
+            const inputId = `nota_${id}_${estudiante}`;
+            const input = document.getElementById(inputId);
+            if (!input) return;
+            let nota = parseFloat(input.value);
+            if (isNaN(nota) || nota < 0) nota = 0;
+            if (nota > 10) nota = 10;
+            tarea.entregas[estudiante].nota = nota;
+            renderizarTodo();
+        }
+
+        // ================================================================
+        //  JUEGOS - GUARDAR PUNTAJE
+        // ================================================================
+        function guardarPuntajeJuego(tipo, aciertos, total) {
+            if (!estudianteActual) return false;
+            const clave = tipo;
+            const actual = puntajesJuegos[estudianteActual][clave] || 0;
+            const nuevo = Math.max(actual, aciertos);
+            if (nuevo > actual) {
+                puntajesJuegos[estudianteActual][clave] = nuevo;
+                renderizarTodo();
+                return true;
+            }
+            return false;
+        }
+
+        // ================================================================
+        //  RENDERIZADO COMPLETO
+        // ================================================================
+        function renderizarTodo() {
+            renderizarTareasProfesor();
+            renderizarTareasEstudiante();
+            renderizarPuntajesJuegosProfesor();
+            renderizarPuntajesJuegosEstudiante();
+        }
+
+        function renderizarTareasProfesor() {
+            const cont = document.getElementById('listaTareasProfesor');
+            if (!cont) return;
+            if (tareas.length === 0) {
+                cont.innerHTML = '<p style="color:#a0aec0;font-size:1.2rem;">🎯 No hay tareas creadas aún.</p>';
+                return;
+            }
+            let html = '';
+            tareas.forEach(t => {
+                const entregasArray = Object.entries(t.entregas);
+                const totalEstudiantes = entregasArray.length;
+                const entregados = entregasArray.filter(([_, data]) => data.entregado === true).length;
+
+                html += `
+                    <div style="background:white; border-radius:24px; padding:20px; margin-bottom:20px; box-shadow: 0 4px 15px rgba(0,0,0,0.05);">
+                        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:15px;">
+                            <div>
+                                <span class="materia ${t.materia === 'Matemáticas' ? 'materia-mate' : 'materia-leng'}">${t.materia === 'Matemáticas' ? '🧮' : '📖'} ${t.materia}</span>
+                                <span style="font-weight:700; font-size:1.2rem;">${t.desc}</span>
+                                <span style="font-size:0.8rem; color:#a0aec0; margin-left:10px;">📅 ${t.fecha}</span>
+                            </div>
+                            <div class="task-summary">📊 ${entregados} de ${totalEstudiantes} entregaron</div>
+                        </div>
+                        <table class="entregas-table">
+                            <thead><tr><th>👤 Estudiante</th><th>📌 Estado</th><th>⭐ Nota (1-10)</th><th>💾 Acción</th></tr></thead>
+                            <tbody>
+                `;
+                entregasArray.forEach(([nombre, data]) => {
+                    const entregado = data.entregado;
+                    const nota = data.nota !== null ? data.nota : '';
+                    const estadoText = entregado ? '✅ Entregado' : '⏳ Pendiente';
+                    const estadoClass = entregado ? 'badge-entregado' : 'badge-pendiente';
+                    html += `
+                        <tr>
+                            <td><strong>${nombre}</strong></td>
+                            <td><span class="badge-estado ${estadoClass}">${estadoText}</span></td>
+                            <td>
+                                <input type="number" min="0" max="10" step="0.5" 
+                                       id="nota_${t.id}_${nombre}" 
+                                       value="${nota}" 
+                                       placeholder="-" 
+                                       ${!entregado ? 'disabled style="opacity:0.5;"' : ''} />
+                            </td>
+                            <td>
+                                <button class="btn-primary" style="padding:4px 20px; font-size:0.9rem;" 
+                                        onclick="calificarTarea(${t.id}, '${nombre}')" 
+                                        ${!entregado ? 'disabled' : ''}>
+                                    💾 Guardar
+                                </button>
+                            </td>
+                        </tr>
+                    `;
+                });
+                html += `</tbody></table></div>`;
+            });
+            cont.innerHTML = html;
+        }
+
+        function renderizarTareasEstudiante() {
+            const cont = document.getElementById('listaTareasEstudiante');
+            if (!cont) return;
+            if (!estudianteActual) {
+                cont.innerHTML = '<p style="color:#a0aec0;font-size:1.2rem;">👤 Selecciona tu nombre arriba para ver tus tareas.</p>';
+                return;
+            }
+            if (tareas.length === 0) {
+                cont.innerHTML = '<p style="color:#a0aec0;font-size:1.2rem;">📭 No hay tareas asignadas aún.</p>';
+                return;
+            }
+            let html = '';
+            tareas.forEach(t => {
+                const miData = t.entregas[estudianteActual];
+                if (!miData) return;
+                const entregado = miData.entregado;
+                const nota = miData.nota;
+                let estadoHTML = '';
+                if (entregado) {
+                    estadoHTML = `<span class="estado completada">✅ Entregada</span>`;
+                    if (nota !== null) estadoHTML += ` <span class="nota-badge">⭐ ${nota}</span>`;
+                    else estadoHTML += ` <span style="color:#a0aec0;">(Esperando calificación)</span>`;
+                } else {
+                    estadoHTML = `<span class="estado">⏳ Pendiente</span>`;
+                }
+                html += `
+                    <div class="task-item">
+                        <div>
+                            <span class="materia ${t.materia === 'Matemáticas' ? 'materia-mate' : 'materia-leng'}">${t.materia === 'Matemáticas' ? '🧮' : '📖'} ${t.materia}</span>
+                            <span style="font-weight:700;">${t.desc}</span>
+                            <span style="font-size:0.8rem;color:#a0aec0;margin-left:10px;">📅 ${t.fecha}</span>
+                        </div>
+                        <div style="display:flex; align-items:center; gap:12px; flex-wrap:wrap;">
+                            ${estadoHTML}
+                            ${!entregado ? `<button class="btn-success" onclick="entregarTarea(${t.id})">📤 Entregar</button>` : ''}
+                        </div>
+                    </div>
+                `;
+            });
+            cont.innerHTML = html;
+        }
+
+        function renderizarPuntajesJuegosProfesor() {
+            const cont = document.getElementById('tablaPuntajesJuegos');
+            if (!cont) return;
+            let html = `
+                <table class="puntajes-table" style="width:100%; border-collapse: separate; border-spacing: 0 8px; margin-top:10px;">
+                    <thead>
+                        <tr>
+                            <th style="text-align:left; padding:8px 12px;">👤 Estudiante</th>
+                            <th style="text-align:center; padding:8px 12px;">🧮 Matemáticas</th>
+                            <th style="text-align:center; padding:8px 12px;">📖 Lenguaje</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+            `;
+            LISTA_ESTUDIANTES.forEach(nombre => {
+                const pMat = puntajesJuegos[nombre]?.matematicas || 0;
+                const pLen = puntajesJuegos[nombre]?.lenguaje || 0;
+                html += `
+                    <tr>
+                        <td style="background:white; border-radius:16px; padding:8px 16px;"><strong>${nombre}</strong></td>
+                        <td style="background:white; border-radius:16px; text-align:center; padding:8px 16px;">
+                            <span class="puntaje-num">${pMat}</span> / 5
+                        </td>
+                        <td style="background:white; border-radius:16px; text-align:center; padding:8px 16px;">
+                            <span class="puntaje-num">${pLen}</span> / 5
+                        </td>
+                    </tr>
+                `;
+            });
+            html += `</tbody></table>`;
+            cont.innerHTML = html;
+        }
+
+        function renderizarPuntajesJuegosEstudiante() {
+            const cont = document.getElementById('misPuntajesJuegos');
+            if (!cont) return;
+            if (!estudianteActual) {
+                cont.innerHTML = '<span style="color:#a0aec0;">Selecciona tu nombre para ver tus puntajes.</span>';
+                return;
+            }
+            const datos = puntajesJuegos[estudianteActual];
+            if (!datos) {
+                cont.innerHTML = '<span style="color:#a0aec0;">No hay datos aún.</span>';
+                return;
+            }
+            cont.innerHTML = `
+                <div style="display:flex; gap:30px; flex-wrap:wrap; justify-content:center; padding:10px 0;">
+                    <div style="background:white; border-radius:30px; padding:15px 30px; box-shadow:0 4px 12px rgba(0,0,0,0.05);">
+                        🧮 <strong>Matemáticas:</strong> <span class="puntaje-num">${datos.matematicas}</span> / 5
+                    </div>
+                    <div style="background:white; border-radius:30px; padding:15px 30px; box-shadow:0 4px 12px rgba(0,0,0,0.05);">
+                        📖 <strong>Lenguaje:</strong> <span class="puntaje-num">${datos.lenguaje}</span> / 5
+                    </div>
+                </div>
+            `;
+        }
+
+        // ================================================================
+        //  LÓGICA DE JUEGOS
+        // ================================================================
+        function generarPreguntaMate() {
+            const a = Math.floor(Math.random() * 15) + 1;
+            const b = Math.floor(Math.random() * 10) + 1;
+            const correcta = a + b;
+            let opciones = new Set();
+            opciones.add(correcta);
+            while (opciones.size < 4) {
+                let r = correcta + Math.floor(Math.random() * 10) - 5;
+                if (r >= 0 && r !== correcta) opciones.add(r);
+            }
+            const arr = Array.from(opciones);
+            for (let i = arr.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [arr[i], arr[j]] = [arr[j], arr[i]];
+            }
+            return { texto: `${a} + ${b} = ?`, correcta: correcta, opciones: arr };
+        }
+
+        function iniciarJuegoMate() {
+            juegoMat.preguntas = [];
+            for (let i = 0; i < 5; i++) juegoMat.preguntas.push(generarPreguntaMate());
+            juegoMat.indice = 0;
+            juegoMat.aciertos = 0;
+            juegoMat.total = 5;
+            juegoMat.terminado = false;
+        }
+
+        function generarPreguntaLenguaje() {
+            const banco = [
+                { texto: '¿Sinónimo de "alegre"?', opciones: ['Triste', 'Feliz', 'Enojado', 'Cansado'], correcta: 1 },
+                { texto: '¿Antónimo de "grande"?', opciones: ['Enorme', 'Pequeño', 'Gigante', 'Largo'], correcta: 1 },
+                { texto: '¿Palabra bien escrita?', opciones: ['Bicicleta', 'Bicicleta', 'Bicicleta', 'Bicicleta'], correcta: 0 },
+                { texto: 'Plural de "lápiz"', opciones: ['Lápices', 'Lápizes', 'Lapices', 'Lápizs'], correcta: 0 },
+                { texto: '¿Sustantivo?', opciones: ['Correr', 'Feliz', 'Perro', 'Rápidamente'], correcta: 2 },
+                { texto: 'Sinónimo de "rápido"', opciones: ['Lento', 'Veloz', 'Pesado', 'Tranquilo'], correcta: 1 }
+            ];
+            const idx = Math.floor(Math.random() * banco.length);
+            return { ...banco[idx] };
+        }
+
+        function iniciarJuegoLenguaje() {
+            juegoLen.preguntas = [];
+            for (let i = 0; i < 5; i++) juegoLen.preguntas.push(generarPreguntaLenguaje());
+            juegoLen.indice = 0;
+            juegoLen.aciertos = 0;
+            juegoLen.total = 5;
+            juegoLen.terminado = false;
+        }
+
+        function abrirJuego(tipo) {
+            if (!estudianteActual && rolActual === 'estudiante') {
+                alert('👤 Primero selecciona tu nombre en el panel de estudiante.');
+                return;
+            }
+            const modal = document.getElementById('modalJuego');
+            modal.classList.remove('hidden');
+            if (tipo === 'matematicas') {
+                iniciarJuegoMate();
+                document.getElementById('juegoTitulo').textContent = '🧮 Suma Rápida';
+                renderizarPreguntaMate();
+            } else {
+                iniciarJuegoLenguaje();
+                document.getElementById('juegoTitulo').textContent = '📖 Vocabulario';
+                renderizarPreguntaLenguaje();
+            }
+        }
+
+        function cerrarJuego() {
+            document.getElementById('modalJuego').classList.add('hidden');
+        }
+
+        function renderizarPreguntaMate() {
+            const cont = document.getElementById('juegoContenido');
+            const juego = juegoMat;
+            if (juego.terminado) {
+                if (estudianteActual) {
+                    guardarPuntajeJuego('matematicas', juego.aciertos, juego.total);
+                }
+                const pct = Math.round((juego.aciertos / juego.total) * 100);
+                cont.innerHTML = `
+                    <div class="puntaje">🏆 Resultado</div>
+                    <div style="font-size:3rem;margin:15px 0;">${juego.aciertos} / ${juego.total}</div>
+                    <div style="font-size:1.8rem;color:${pct >= 80 ? '#00b894' : '#fdcb6e'};">
+                        ${pct >= 80 ? '🌟 ¡Eres un genio!' : '💪 ¡Sigue así!'}
+                    </div>
+                    ${estudianteActual ? `<p style="color:#6c5ce7; font-size:1rem;">✅ Puntaje guardado para ${estudianteActual}</p>` : ''}
+                    <button class="btn-primary" style="margin-top:20px;" onclick="abrirJuego('matematicas')">🔄 Otra vez</button>
+                `;
+                return;
+            }
+            const p = juego.preguntas[juego.indice];
+            if (!p) { juego.terminado = true; renderizarPreguntaMate(); return; }
+            cont.innerHTML = `
+                <div class="puntaje">Pregunta ${juego.indice + 1} / ${juego.total}</div>
+                <div class="pregunta">${p.texto}</div>
+                <div class="opciones">
+                    ${p.opciones.map((op, i) => `<button onclick="responderMate(${i})">${op}</button>`).join('')}
+                </div>
+                <div id="feedbackMate" class="feedback"></div>
+            `;
+        }
+
+        function responderMate(idx) {
+            const juego = juegoMat;
+            const p = juego.preguntas[juego.indice];
+            const fb = document.getElementById('feedbackMate');
+            if (!fb) return;
+            if (p.opciones[idx] === p.correcta) {
+                juego.aciertos++;
+                fb.className = 'feedback correcto';
+                fb.textContent = '✅ ¡Correctazo!';
+            } else {
+                fb.className = 'feedback incorrecto';
+                fb.textContent = `❌ Era ${p.correcta}`;
+            }
+            juego.indice++;
+            document.querySelectorAll('.opciones button').forEach(b => b.disabled = true);
+            setTimeout(() => {
+                if (juego.indice >= juego.total) juego.terminado = true;
+                renderizarPreguntaMate();
+            }, 700);
+        }
+
+        function renderizarPreguntaLenguaje() {
+            const cont = document.getElementById('juegoContenido');
+            const juego = juegoLen;
+            if (juego.terminado) {
+                if (estudianteActual) {
+                    guardarPuntajeJuego('lenguaje', juego.aciertos, juego.total);
+                }
+                const pct = Math.round((juego.aciertos / juego.total) * 100);
+                cont.innerHTML = `
+                    <div class="puntaje">🏆 Resultado</div>
+                    <div style="font-size:3rem;margin:15px 0;">${juego.aciertos} / ${juego.total}</div>
+                    <div style="font-size:1.8rem;color:${pct >= 80 ? '#00b894' : '#fdcb6e'};">
+                        ${pct >= 80 ? '🌟 ¡Palabras perfectas!' : '💪 ¡Sigue leyendo!'}
+                    </div>
+                    ${estudianteActual ? `<p style="color:#6c5ce7; font-size:1rem;">✅ Puntaje guardado para ${estudianteActual}</p>` : ''}
+                    <button class="btn-success" style="margin-top:20px;" onclick="abrirJuego('lenguaje')">🔄 Otra vez</button>
+                `;
+                return;
+            }
+            const p = juego.preguntas[juego.indice];
+            if (!p) { juego.terminado = true; renderizarPreguntaLenguaje(); return; }
+            cont.innerHTML = `
+                <div class="puntaje">Pregunta ${juego.indice + 1} / ${juego.total}</div>
+                <div class="pregunta" style="font-size:1.8rem;">${p.texto}</div>
+                <div class="opciones">
+                    ${p.opciones.map((op, i) => `<button onclick="responderLenguaje(${i})">${op}</button>`).join('')}
+                </div>
+                <div id="feedbackLen" class="feedback"></div>
+            `;
+        }
+
+        function responderLenguaje(idx) {
+            const juego = juegoLen;
+            const p = juego.preguntas[juego.indice];
+            const fb = document.getElementById('feedbackLen');
+            if (!fb) return;
+            if (idx === p.correcta) {
+                juego.aciertos++;
+                fb.className = 'feedback correcto';
+                fb.textContent = '✅ ¡Muy bien!';
+            } else {
+                fb.className = 'feedback incorrecto';
+                fb.textContent = `❌ La correcta era "${p.opciones[p.correcta]}"`;
+            }
+            juego.indice++;
+            document.querySelectorAll('.opciones button').forEach(b => b.disabled = true);
+            setTimeout(() => {
+                if (juego.indice >= juego.total) juego.terminado = true;
+                renderizarPreguntaLenguaje();
+            }, 700);
+        }
+
+        // ================================================================
+        //  INICIO
+        // ================================================================
+        renderizarTodo();
+        document.getElementById('modalJuego').addEventListener('click', function (e) {
+            if (e.target === this) cerrarJuego();
+        });
+
+        // Asegurarse de que el carrusel se inicie si la página se carga con login visible
+        if (!document.getElementById('loginScreen').classList.contains('hidden')) {
+            // Si por algún motivo no se inició, lo forzamos
+            if (!carruselInterval) startAutoPlay();
+        }
+    </script>
+</body>
+
+</html>
